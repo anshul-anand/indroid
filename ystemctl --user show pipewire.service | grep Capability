@@ -1,0 +1,43 @@
+[0;1;31m×[0m pipewire.service - PipeWire Multimedia Service
+     Loaded: loaded (]8;;file://pirobot/usr/lib/systemd/user/pipewire.service\/usr/lib/systemd/user/pipewire.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Mon 2025-11-17 11:23:58 IST; 6s ago
+   Duration: 118ms
+ Invocation: fd293aa5a238495d9e8b9319ba27f71f
+TriggeredBy: [0;1;31m×[0m pipewire.socket
+    Process: 20153 ExecStart=/usr/bin/pipewire [0;1;31m(code=exited, status=218/CAPABILITIES)[0m
+   Main PID: 20153 (code=exited, status=218/CAPABILITIES)
+
+Nov 17 11:23:58 pirobot systemd[854]: pipewire.service: Scheduled restart job, restart counter is at 5.
+Nov 17 11:23:58 pirobot systemd[854]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mpipewire.service: Start request repeated too quickly.[0m
+Nov 17 11:23:58 pirobot systemd[854]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mpipewire.service: Failed with result 'exit-code'.[0m
+Nov 17 11:23:58 pirobot systemd[854]: [0;1;31m[0;1;39m[0;1;31mFailed to start pipewire.service - PipeWire Multimedia Service.[0m
+
+[0;1;32m●[0m pipewire-pulse.service - PipeWire PulseAudio
+     Loaded: loaded (]8;;file://pirobot/usr/lib/systemd/user/pipewire-pulse.service\/usr/lib/systemd/user/pipewire-pulse.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Mon 2025-11-17 11:23:57 IST; 7s ago
+ Invocation: 99c381ca15524b67a9c91343fd7688ce
+TriggeredBy: [0;1;32m●[0m pipewire-pulse.socket
+   Main PID: 20098 (pipewire-pulse)
+      Tasks: 3[0;38;5;245m (limit: 8753)[0m
+        CPU: 58ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/pipewire-pulse.service
+             └─[0;38;5;245m20098 /usr/bin/pipewire-pulse[0m
+
+Nov 17 11:23:57 pirobot systemd[854]: Started pipewire-pulse.service - PipeWire PulseAudio.
+
+○ wireplumber.service - Multimedia Service Session Manager
+     Loaded: loaded (]8;;file://pirobot/usr/lib/systemd/user/wireplumber.service\/usr/lib/systemd/user/wireplumber.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: inactive (dead) since Mon 2025-11-17 11:23:58 IST; 6s ago
+   Duration: 117ms
+ Invocation: d2cd50a4a31243a89e19ed5d1dd5ca3e
+    Process: 20154 ExecStart=/usr/bin/wireplumber (code=exited, status=0/SUCCESS)
+   Main PID: 20154 (code=exited, status=0/SUCCESS)
+        CPU: 51ms
+
+Nov 17 11:23:58 pirobot systemd[854]: Started wireplumber.service - Multimedia Service Session Manager.
+Nov 17 11:23:58 pirobot systemd[854]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Nov 17 11:23:58 pirobot wireplumber[20154]: [0;1;39m[0;1;31m[0;1;39mwireplumber: stopped by signal: Terminated[0m
+Nov 17 11:23:58 pirobot wireplumber[20154]: [0;1;39m[0;1;31m[0;1;39mwireplumber: disconnected from pipewire[0m
+Nov 17 11:23:58 pirobot systemd[854]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Nov 17 11:23:58 pirobot systemd[854]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mDependency failed for wireplumber.service - Multimedia Service Session Manager.[0m
+Nov 17 11:23:58 pirobot systemd[854]: [0;1;39m[0;1;31m[0;1;39mwireplumber.service: Job wireplumber.service/start failed with result 'dependency'.[0m

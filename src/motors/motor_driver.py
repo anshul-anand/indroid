@@ -1,66 +1,48 @@
 import RPi.GPIO as GPIO
+import time 
+
+GPIO.setmode(GPIO.BCM)
 
 class MotorDriver:
-    def __init__(self,AIN1,AIN2,PWMA,BIN1,BIN2,PWMB, STBY):
-        GPIO.setmode(GPIO.BCM)
+    def __init__(self,stby,ain1,ain2,pwma,bin1,bin2,pwmb):
+        self.stby = stby
+        self.ain1 = ain1
+        self.ain2 = ain2
+        self.pwma = pwma
+        self.bin1 = bin1
+        self.bin2 = bin2
+        self.pwmb = pwmb
 
-        self.pins = {
-            "AIN1":AIN1, "AIN2":AIN2, "PWMA":PWMA,
-            "BIN1":BIN1, "BIN2":BIN2, "PWMB":PWMB,
-            "STBY":STBY
-        }
+      # Set all pins as output
+        for pin in [stby, ain1, ain2, pwma, bin1, bin2, pwmb]:
+            GPIO.setup(pin, GPIO.OUT)
+            GPIO.output(pin, GPIO.LOW)
+            
+    # PWM setup
+        self.pwm_a = GPIO.PWM(self.pwma, 1000)
+        self.pwm_b = GPIO.PWM(self.pwmb, 1000)
+        self.pwm_a.start(0)
+        self.pwm_b.start(0)
 
-        ## setup pins 
-        for pin in self.pins.values():
-            GPIO.setup(pin,GPIO.OUT)
-            GPIO.output(pin,GPIO.LOW)
-        
-        # Enable Driver 
-        GPIO.output(self.pins["STBY"],GPIO.HIGH)
+        GPIO.output(self.stby,1)  ## Enable Driver
 
-        ## setup pwm channels 
+    def move_forward(self, speed = 50):
+        GPIO.output(self.ain1,1)
+        GPIO.output(self.ain2,0)
+        GPIO.output(self.bin1,1)
+        GPIO.output(self.bin2,0)
+        self.pwm_a.ChangeDutyCycle(speed)
+        self.pwm_b.ChangeDutyCycle(speed)
 
-        self.pwma = GPIO.PWM(self.pins["PWMA"],1000)
-        self.pwmb = GPIO.PWM(self.pins["PWMB"],1000)
-        self.pwma.start(0)
-        self.pwmb.start(0)
+    def move_backwards(self,speed=50):
+        GPIO.output(self.ain1,0)
+        GPIO.output(self.ain2,1)
+        GPIO.output(self.bin1,0)
+        GPIO.output(self.bin2,1)
 
+        self.pwm_a.ChangeDutyCycle(speed)
+        self.pwm_b.ChangeDutyCycle(speed)
 
-    def move(self,direction,speed=80):
-        if direction == "forward":
-            self._set_dir(True)
-        elif direction == "backward":
-            self._set_dir(False)
-        elif direction == "stop":
-            self.stop()
-            return
-        
-        self.pwma.ChangeDutyCycle(speed)
-        self.pwmb.ChangeDutyCycle(speed)
-
-    def _set_dir(self,forward=True):
-        if forward:
-            GPIO.output(self.pins["AIN1"],GPIO.HIGH)
-            GPIO.output(self.pins["AIN2"],GPIO.LOW)
-            GPIO.output(self.pins["BIN1"],GPIO.HIGH)
-            GPIO.output(self.pins["BIN2"],GPIO.LOW)
-        else:
-            GPIO.output(self.pins["AIN1"],GPIO.LOW)
-            GPIO.output(self.pins["AIN2"],GPIO.HIGH)
-            GPIO.output(self.pins["BIN1"],GPIO.LOW)
-            GPIO.output(self.pins["BIN2"],GPIO.HIGH)
-
-    
     def stop(self):
-        self.pwma.ChangeDutyCycle(0)
-        self.pwma.ChangeDutyCycle(0)
-    
-    def cleanup(self):
-        self.stop()
-        self.pwma.stop()
-        self.pwmb.stop()
-        GPIO.cleanup()
+        GPIO.output(self.stby,0)
 
-        
-
-    

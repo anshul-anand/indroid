@@ -1,17 +1,23 @@
 import RPi.GPIO as GPIO,time
 
+GPIO.setmode(GPIO.BCM)
+
 class UltrasonicSensor():
 
-    def __init__(self,trig_pin, echo_pin):
-        self.trig = trig_pin
-        self.echo = echo_pin
+    def __init__(self,trig, echo):
+        self.trig = trig
+        self.echo = echo
 
 
         GPIO.setup(self.trig,GPIO.OUT)
         GPIO.setup(self.echo,GPIO.IN)
 
+        GPIO.output(self.trig,False)
+        time.sleep(0.1)
+
 
     def get_distance(self):
+        #trigger pulse
         GPIO.output(self.trig,True)
         time.sleep(0.00001)
         GPIO.output(self.trig,False)
@@ -19,13 +25,24 @@ class UltrasonicSensor():
         start = time.time()
         timeout = start + 0.05
 
-        while GPIO.input(self.echo) == 0  and time.time() < timeout:
+        # wait for echo to go high 
+        while GPIO.input(self.echo) == 0:
             start = time.time()
-
-        while GPIO.input(self.echo) == 1 and time.time() < timeout:
+            if start > timeout:
+                return -1 #timeout
+            
+        # wait for echo to go low
+        stop = time.time()
+        while GPIO.input(self.echo) == 1:
             stop = time.time()
-
+            if stop > timeout:
+                return -1 
+            
         elapsed = stop - start
-        return round((elapsed * 34300)/2,1)
+        distance_cm = (elapsed * 34300) / 2
+        return round(distance_cm, 1)
+    
+
+
     
     
